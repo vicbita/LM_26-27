@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chuleta de HTML y CSS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.55;
+      color: #242424;
+      background: #f2f2ef;
+    }
+    header {
+      padding: 2rem 1rem;
+      color: white;
+      background: #36301c;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 .4rem; }
+    header p { margin: 0; color: #e7e2d5; }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: .7rem 1rem;
+      background: #e8e5dc;
+      border-bottom: 1px solid #d2cec2;
+    }
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .5rem 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    nav a { color: #36301c; text-decoration: none; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    main { width: min(1050px, 94%); margin: 1.5rem auto; }
+    section {
+      margin: 1rem 0;
+      padding: 1.2rem;
+      background: white;
+      border: 1px solid #deded8;
+      border-radius: 8px;
+    }
+    h2 { margin-top: 0; color: #36301c; border-bottom: 2px solid #e8e5dc; padding-bottom: .4rem; }
+    h3 { margin-bottom: .35rem; color: #51482c; }
+    p { margin: .5rem 0; }
+    code {
+      padding: .1rem .3rem;
+      background: #efeee9;
+      border-radius: 4px;
+      color: #6a321e;
+      overflow-wrap: anywhere;
+    }
+    pre {
+      padding: 1rem;
+      overflow-x: auto;
+      background: #242424;
+      color: #f5f5f5;
+      border-radius: 6px;
+      line-height: 1.45;
+    }
+    pre code { padding: 0; color: inherit; background: none; }
+    .nota {
+      padding: .7rem .9rem;
+      background: #f5f2e9;
+      border-left: 4px solid #8a7950;
+      border-radius: 4px;
+    }
+    table { width: 100%; border-collapse: collapse; margin: .7rem 0; }
+    th, td { padding: .6rem; border: 1px solid #d5d5d0; text-align: left; vertical-align: top; }
+    th { background: #e8e5dc; color: #36301c; }
+    tbody tr:nth-child(even) { background: #f7f7f5; }
+    .dos-columnas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    footer { padding: 1rem; text-align: center; color: white; background: #36301c; }
+    @media (max-width: 700px) {
+      main { width: 96%; }
+      section { padding: .9rem; }
+      .dos-columnas { grid-template-columns: 1fr; }
+      table { font-size: .88rem; }
+      th, td { padding: .4rem; }
+    }
+    @media print {
+      body { background: white; font-size: 10pt; }
+      nav { display: none; }
+      main { width: 100%; margin: 0; }
+      section { break-inside: avoid; border: 1px solid #aaa; }
+      pre { white-space: pre-wrap; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Chuleta de HTML y CSS</h1>
+  <p>Apuntes rápidos, ejemplos y soluciones para el examen</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#html">HTML</a></li>
+    <li><a href="#selectores">Selectores</a></li>
+    <li><a href="#box">Box Model</a></li>
+    <li><a href="#flex">Flexbox</a></li>
+    <li><a href="#grid">Grid</a></li>
+    <li><a href="#responsive">Responsive</a></li>
+    <li><a href="#imagenes">Imágenes</a></li>
+    <li><a href="#tablas">Tablas</a></li>
+    <li><a href="#otros">Otros</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="html">
+    <h2>1. Estructura básica de HTML</h2>
+    <p>HTML define la estructura y el contenido de una página. CSS controla su apariencia.</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Mi página&lt;/title&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;Cabecera&lt;/header&gt;
+    &lt;nav&gt;Menú&lt;/nav&gt;
+    &lt;main&gt;
+        &lt;section&gt;
+            &lt;h1&gt;Título principal&lt;/h1&gt;
+            &lt;p&gt;Un párrafo.&lt;/p&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;Pie de página&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    <table>
+      <thead><tr><th>Etiqueta</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;h1&gt;...&lt;/h1&gt;</code> a <code>&lt;h6&gt;</code></td><td>Títulos, de mayor a menor importancia.</td></tr>
+        <tr><td><code>&lt;p&gt;</code></td><td>Párrafo.</td></tr>
+        <tr><td><code>&lt;a href="..."&gt;</code></td><td>Enlace.</td></tr>
+        <tr><td><code>&lt;img src="..." alt="..."&gt;</code></td><td>Imagen. <code>alt</code> describe la imagen.</td></tr>
+        <tr><td><code>&lt;div&gt;</code></td><td>Contenedor genérico en bloque.</td></tr>
+        <tr><td><code>&lt;span&gt;</code></td><td>Contenedor genérico en línea.</td></tr>
+        <tr><td><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code></td><td>Etiquetas semánticas para organizar la página.</td></tr>
+        <tr><td><code>&lt;ul&gt;</code> / <code>&lt;ol&gt;</code> y <code>&lt;li&gt;</code></td><td>Lista sin orden / lista numerada y sus elementos.</td></tr>
+        <tr><td><code>&lt;strong&gt;</code> / <code>&lt;em&gt;</code></td><td>Importancia / énfasis.</td></tr>
+      </tbody>
+    </table>
+    <div class="nota"><strong>Importante:</strong> los enlaces internos usan el id de una sección: <code>&lt;a href="#galeria"&gt;Libros&lt;/a&gt;</code> y <code>&lt;section id="galeria"&gt;</code>.</div>
+  </section>
+
+  <section id="selectores">
+    <h2>2. Selectores CSS y cómo enlazar CSS</h2>
+<pre><code>/* Selector de etiqueta */
+p { color: black; }
+
+/* Selector de clase: empieza por punto */
+.destacado { color: red; }
+
+/* Selector de id: empieza por almohadilla */
+#principal { background: white; }
+
+/* Selector descendiente */
+header a { color: white; }
+
+/* Varias etiquetas a la vez */
+h1, h2, h3 { font-family: Arial, sans-serif; }</code></pre>
+    <table>
+      <thead><tr><th>Selector</th><th>Selecciona</th></tr></thead>
+      <tbody>
+        <tr><td><code>p</code></td><td>Todos los párrafos.</td></tr>
+        <tr><td><code>.clase</code></td><td>Todos los elementos con esa clase.</td></tr>
+        <tr><td><code>#identificador</code></td><td>El elemento con ese id.</td></tr>
+        <tr><td><code>.menu a</code></td><td>Los enlaces que están dentro de un elemento con clase menu.</td></tr>
+        <tr><td><code>*</code></td><td>Todos los elementos.</td></tr>
+      </tbody>
+    </table>
+    <p>CSS externo normal: <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code></p>
+    <p>CSS condicionado por ancho de pantalla:</p>
+<pre><code>&lt;link rel="stylesheet" href="styles-desk.css" media="(min-width: 769px)"&gt;
+&lt;link rel="stylesheet" href="styles-phone.css" media="(max-width: 768px)"&gt;</code></pre>
+  </section>
+
+  <section id="box">
+    <h2>3. Box Model (modelo de caja)</h2>
+    <p>Cada elemento se compone de contenido, padding, borde y margen.</p>
+    <ul>
+      <li><strong>content:</strong> contenido del elemento.</li>
+      <li><strong>padding:</strong> espacio interior, entre contenido y borde.</li>
+      <li><strong>border:</strong> borde de la caja.</li>
+      <li><strong>margin:</strong> espacio exterior, separa elementos.</li>
+    </ul>
+<pre><code>* {
+    box-sizing: border-box;
+}
+
+.caja {
+    width: 300px;
+    padding: 20px;
+    border: 2px solid black;
+    margin: 10px;
+}</code></pre>
+    <div class="nota"><code>box-sizing: border-box;</code> hace que el ancho y alto incluyan el padding y el borde. Es recomendable ponerlo en <code>*</code> al principio del CSS.</div>
+    <p><code>margin: 0 auto;</code> centra horizontalmente un elemento de bloque que tenga un ancho definido o máximo.</p>
+  </section>
+
+  <section id="flex">
+    <h2>4. Flexbox</h2>
+    <p>Flexbox sirve para colocar y alinear elementos en una fila o columna. Se aplica al contenedor padre.</p>
+<pre><code>.contenedor {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}</code></pre>
+    <table>
+      <thead><tr><th>Propiedad</th><th>Función / valores frecuentes</th></tr></thead>
+      <tbody>
+        <tr><td><code>display: flex</code></td><td>Activa Flexbox en el contenedor.</td></tr>
+        <tr><td><code>flex-direction</code></td><td><code>row</code> (fila) o <code>column</code> (columna).</td></tr>
+        <tr><td><code>justify-content</code></td><td>Alinea en el eje principal: <code>center</code>, <code>space-between</code>, <code>space-around</code>, <code>flex-start</code>, <code>flex-end</code>.</td></tr>
+        <tr><td><code>align-items</code></td><td>Alinea en el eje secundario: <code>center</code>, <code>flex-start</code>, <code>flex-end</code>, <code>stretch</code>.</td></tr>
+        <tr><td><code>gap</code></td><td>Espacio entre elementos.</td></tr>
+        <tr><td><code>flex-wrap</code></td><td><code>wrap</code> permite que los elementos salten a otra línea; <code>nowrap</code> los mantiene en una línea.</td></tr>
+      </tbody>
+    </table>
+    <h3>Ejemplo: cabecera con título a la izquierda y menú a la derecha</h3>
+<pre><code>.contenedor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}</code></pre>
+  </section>
+
+  <section id="grid">
+    <h2>5. CSS Grid</h2>
+    <p>Grid sirve para crear distribuciones en filas y columnas.</p>
+<pre><code>.contenedor {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}</code></pre>
+    <ul>
+      <li><code>display: grid;</code> activa Grid.</li>
+      <li><code>grid-template-columns</code> define las columnas.</li>
+      <li><code>grid-template-rows</code> define las filas.</li>
+      <li><code>repeat(3, 1fr)</code> crea 3 columnas iguales.</li>
+      <li><code>1fr</code> representa una fracción del espacio disponible.</li>
+      <li><code>gap</code> separa filas y columnas.</li>
+    </ul>
+    <h3>Ejemplo: galería de 3 columnas</h3>
+<pre><code>.contenedor-galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}</code></pre>
+    <h3>Ejemplo: 6 pistas en 3 columnas y 2 filas</h3>
+<pre><code>.contenedor-pistas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 1rem;
+}</code></pre>
+  </section>
+
+  <section id="responsive">
+    <h2>6. Diseño responsivo y Media Queries</h2>
+    <p>Responsive significa adaptar la página a distintos tamaños de pantalla: ordenador, tablet y móvil.</p>
+    <h3>Media Query básica</h3>
+<pre><code>/* Móvil: hasta 768px */
+@media (max-width: 768px) {
+    .contenedor {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+/* Escritorio: desde 769px */
+@media (min-width: 769px) {
+    .contenedor {
+        display: flex;
+        flex-direction: row;
+    }
+}</code></pre>
+    <h3>Ejemplo de tres tamaños (como en ejercicios con móvil, tablet y escritorio)</h3>
+<pre><code>/* Móvil: menos de 768px */
+@media (max-width: 767px) {
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablet: de 768px a 1199px */
+@media (min-width: 768px) and (max-width: 1199px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Escritorio: 1200px o más */
+@media (min-width: 1200px) {
+    .galeria {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}</code></pre>
+    <div class="nota"><strong>Ojo con los límites:</strong> si usas móvil hasta 768px y escritorio desde 769px, no hay huecos ni solapamientos. En ejercicios con tres rangos, respeta exactamente los límites que indique el enunciado.</div>
+    <h3>Soluciones típicas para adaptar una página</h3>
+    <table>
+      <thead><tr><th>Elemento</th><th>En escritorio</th><th>En móvil</th></tr></thead>
+      <tbody>
+        <tr><td>Menú</td><td>Horizontal con Flexbox.</td><td>Vertical con <code>flex-direction: column</code>.</td></tr>
+        <tr><td>Galería</td><td>3 columnas.</td><td>1 o 2 columnas.</td></tr>
+        <tr><td>Contenido</td><td>Varias columnas.</td><td>Una columna.</td></tr>
+        <tr><td>Imágenes</td><td>Se adaptan al contenedor.</td><td>Ancho máximo del contenedor.</td></tr>
+        <tr><td>Tabla</td><td>Ocupa el ancho disponible.</td><td>Ajustar padding y texto; evitar que desborde.</td></tr>
+      </tbody>
+    </table>
+    <h3>Evitar scroll horizontal</h3>
+<pre><code>* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+img {
+    max-width: 100%;
+}</code></pre>
+    <p>Comprueba también que ningún elemento tenga un ancho fijo demasiado grande, por ejemplo <code>width: 1000px</code>, dentro de una pantalla pequeña.</p>
+  </section>
+
+  <section id="imagenes">
+    <h2>7. Imágenes: tamaño y recorte</h2>
+    <h3>Imagen adaptable al ancho del contenedor</h3>
+<pre><code>img {
+    max-width: 100%;
+    height: auto;
+}</code></pre>
+    <h3>Todas las imágenes con el mismo tamaño visual</h3>
+<pre><code>.heroe img,
+.contenedor-galeria img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+}</code></pre>
+    <table>
+      <thead><tr><th>Propiedad</th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><td><code>width</code></td><td>Ancho.</td></tr>
+        <tr><td><code>height</code></td><td>Alto.</td></tr>
+        <tr><td><code>height: auto</code></td><td>Mantiene la proporción original cuando cambia el ancho.</td></tr>
+        <tr><td><code>object-fit: cover</code></td><td>Rellena el espacio y recorta lo que sobra sin deformar.</td></tr>
+        <tr><td><code>object-fit: contain</code></td><td>Muestra la imagen entera, puede dejar huecos.</td></tr>
+      </tbody>
+    </table>
+    <div class="nota"><strong>Para recordar:</strong> si quieres imágenes iguales sin deformarlas, usa un ancho y alto iguales para todas junto con <code>object-fit: cover</code>.</div>
+  </section>
+
+  <section id="tablas">
+    <h2>8. Tablas HTML y tablas responsivas</h2>
+    <h3>Estructura HTML</h3>
+<pre><code>&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Nombre&lt;/th&gt;
+            &lt;th&gt;Edad&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Ana&lt;/td&gt;
+            &lt;td&gt;20&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+    <table>
+      <thead><tr><th>Etiqueta</th><th>Significado</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;table&gt;</code></td><td>Tabla.</td></tr>
+        <tr><td><code>&lt;thead&gt;</code></td><td>Cabecera de la tabla.</td></tr>
+        <tr><td><code>&lt;tbody&gt;</code></td><td>Contenido de la tabla.</td></tr>
+        <tr><td><code>&lt;tr&gt;</code></td><td>Fila.</td></tr>
+        <tr><td><code>&lt;th&gt;</code></td><td>Celda de encabezado.</td></tr>
+        <tr><td><code>&lt;td&gt;</code></td><td>Celda normal.</td></tr>
+      </tbody>
+    </table>
+    <h3>CSS sencillo para una tabla</h3>
+<pre><code>.tabla-noticias {
+    padding: 2rem;
+    background: white;
+    text-align: center;
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: .5rem;
+}
+
+th {
+    background: #e8e5dc;
+    color: #36301c;
+}</code></pre>
+    <h3>Adaptar tabla a móvil</h3>
+<pre><code>@media (max-width: 768px) {
+    .tabla-noticias {
+        padding: 1rem;
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    th, td {
+        overflow-wrap: break-word;
+    }
+}</code></pre>
+    <p><code>table-layout: fixed</code> reparte el ancho disponible entre las columnas. <code>overflow-wrap: break-word</code> permite partir palabras largas para que no ensanchen la tabla.</p>
+  </section>
+
+  <section id="otros">
+    <h2>9. Fondos, bordes, texto y pseudoclases</h2>
+    <div class="dos-columnas">
+      <div>
+        <h3>Colores y fondos</h3>
+<pre><code>color: white;
+background-color: #36301c;
+background-image: url("imagen.jpg");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;</code></pre>
+      </div>
+      <div>
+        <h3>Bordes y esquinas</h3>
+<pre><code>border: 1px solid #ccc;
+border-radius: 8px;
+box-shadow: 0 2px 5px #00000022;</code></pre>
+      </div>
+      <div>
+        <h3>Texto</h3>
+<pre><code>font-family: Arial, sans-serif;
+font-size: 16px;
+font-weight: bold;
+text-align: center;
+text-decoration: none;
+line-height: 1.5;</code></pre>
+      </div>
+      <div>
+        <h3>Listas y enlaces</h3>
+<pre><code>list-style: none;
+text-decoration: none;
+display: block;</code></pre>
+      </div>
+    </div>
+    <h3>Pseudoclases habituales</h3>
+<pre><code>/* Cuando el ratón pasa por encima */
+a:hover {
+    color: red;
+}
+
+/* Filas pares de una tabla */
+tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Filas impares */
+tbody tr:nth-child(odd) {
+    background-color: white;
+}
+
+/* Botón desactivado */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}</code></pre>
+  </section>
+
+  <section>
+    <h2>10. Plantillas rápidas para el examen</h2>
+    <h3>Menú horizontal que pasa a vertical en móvil</h3>
+<pre><code>/* Escritorio */
+.menu {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    list-style: none;
+}
+
+/* Móvil */
+@media (max-width: 768px) {
+    .menu {
+        flex-direction: column;
+    }
+}</code></pre>
+    <h3>Galería de 3 columnas que pasa a 2 y luego a 1</h3>
+<pre><code>/* Escritorio */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Móvil */
+@media (max-width: 600px) {
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+}</code></pre>
+    <h3>Imágenes que nunca se salen de su contenedor</h3>
+<pre><code>img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}</code></pre>
+    <h3>Centrar una caja</h3>
+<pre><code>.caja {
+    width: 80%;
+    max-width: 1000px;
+    margin: 0 auto;
+}</code></pre>
+  </section>
+
+  <section>
+    <h2>11. Errores típicos que debes revisar</h2>
+    <ul>
+      <li>Olvidar <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code>.</li>
+      <li>Escribir <code>.clase</code> como <code>#clase</code> o al revés.</li>
+      <li>Olvidar cerrar llaves <code>{ }</code> o punto y coma en CSS.</li>
+      <li>Aplicar <code>display: flex</code> a los hijos en vez de al contenedor padre.</li>
+      <li>Confundir <code>justify-content</code> con <code>align-items</code>.</li>
+      <li>Usar anchos fijos grandes que provocan scroll horizontal en móvil.</li>
+      <li>Olvidar que las media queries deben tener sus llaves de apertura y cierre.</li>
+      <li>Usar rutas incorrectas en <code>src</code> o <code>href</code>.</li>
+      <li>Olvidar el atributo <code>alt</code> en las imágenes.</li>
+    </ul>
+  </section>
+
+  <section id="media-queries-css">
+    <h2>12. Media Queries directamente dentro del CSS</h2>
+    <p>Hay dos formas habituales de adaptar una web: enlazar archivos CSS distintos desde HTML o escribir varias <code>@media</code> dentro de un único CSS.</p>
+
+    <h3>Opción A: un solo archivo CSS con varios tamaños</h3>
+<pre><code>/* ESTILOS GENERALES: se aplican a todos los dispositivos */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* ESCRITORIO: 1200px o más */
+@media (min-width: 1200px) {
+    .contenedor {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* TABLET: desde 768px hasta 1199px */
+@media (min-width: 768px) and (max-width: 1199px) {
+    .contenedor {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MÓVIL: menos de 768px */
+@media (max-width: 767px) {
+    .contenedor {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .menu {
+        flex-direction: column;
+    }
+}</code></pre>
+
+    <h3>Opción B: enlazar un CSS distinto desde el HTML</h3>
+<pre><code>&lt;head&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+    &lt;link rel="stylesheet" href="styles-desk.css" media="(min-width: 769px)"&gt;
+    &lt;link rel="stylesheet" href="styles-phone.css" media="(max-width: 768px)"&gt;
+&lt;/head&gt;</code></pre>
+    <p>En esta opción, cada archivo contiene los estilos de ese tamaño. En el ejercicio de Biblioteca VB utilizasteis esta forma.</p>
+
+    <h3>Breakpoints de la actividad Domino's Pizza</h3>
+    <p>En el ejercicio de Domino's se pedían estos tres rangos:</p>
+    <table>
+      <thead><tr><th>Dispositivo</th><th>Ancho</th><th>Distribución del grid</th></tr></thead>
+      <tbody>
+        <tr><td>Escritorio</td><td>1200px o más</td><td>3 columnas</td></tr>
+        <tr><td>Tablet</td><td>768px a 1199px</td><td>2 columnas</td></tr>
+        <tr><td>Móvil</td><td>Menos de 768px</td><td>1 columna</td></tr>
+      </tbody>
+    </table>
+<pre><code>/* Escritorio */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1199px) {
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+/* Móvil */
+@media (max-width: 767px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+    }
+
+    .nav-bar {
+        display: flex;
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+}</code></pre>
+
+    <h3>Plantilla con los rangos del examen LMS2</h3>
+    <p>El enunciado del simulacro indica menos de 768px, entre 768px y 998px y más de 1400px. Puedes escribir las condiciones así:</p>
+<pre><code>/* Menos de 768px */
+@media (max-width: 767px) {
+    /* Estilos para móvil */
+}
+
+/* Entre 768px y 998px, incluidos */
+@media (min-width: 768px) and (max-width: 998px) {
+    /* Estilos para tablet */
+}
+
+/* Más de 1400px */
+@media (min-width: 1401px) {
+    /* Estilos para pantallas grandes */
+}</code></pre>
+    <div class="nota"><strong>Atención:</strong> el enunciado del simulacro no especifica qué hacer entre 999px y 1400px. No inventes un rango si el profesor da otros límites en el examen: copia exactamente los que aparezcan en el enunciado y comprueba que no quedan tamaños sin cubrir.</div>
+  </section>
+
+  <section id="grid-examen">
+    <h2>13. CSS Grid: plantilla para recrear una maqueta</h2>
+    <p>En el segundo ejercicio del simulacro hay una composición de tarjetas de imágenes agrupadas bajo títulos. La referencia muestra tres columnas por fila. Lo importante es crear primero el contenedor y después definir las columnas.</p>
+<pre><code>&lt;section class="galeria"&gt;
+    &lt;h2&gt;Título de la sección&lt;/h2&gt;
+
+    &lt;div class="grid"&gt;
+        &lt;div class="tarjeta"&gt;
+            &lt;img src="img/imagen1.jpg" alt="Imagen 1"&gt;
+        &lt;/div&gt;
+
+        &lt;div class="tarjeta"&gt;
+            &lt;img src="img/imagen2.jpg" alt="Imagen 2"&gt;
+        &lt;/div&gt;
+
+        &lt;div class="tarjeta"&gt;
+            &lt;img src="img/imagen3.jpg" alt="Imagen 3"&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+<pre><code>body {
+    background-color: black;
+    color: white;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}</code></pre>
+    <h3>Propiedades de Grid que debes reconocer</h3>
+    <table>
+      <thead><tr><th>Propiedad</th><th>Ejemplo</th><th>Para qué sirve</th></tr></thead>
+      <tbody>
+        <tr><td><code>grid-template-columns</code></td><td><code>repeat(3, 1fr)</code></td><td>Crea tres columnas iguales.</td></tr>
+        <tr><td><code>grid-template-rows</code></td><td><code>repeat(2, 200px)</code></td><td>Crea dos filas de 200px.</td></tr>
+        <tr><td><code>gap</code></td><td><code>gap: 15px</code></td><td>Separa filas y columnas.</td></tr>
+        <tr><td><code>grid-column</code></td><td><code>grid-column: 1 / 3</code></td><td>Hace que un elemento ocupe desde la línea 1 hasta la 3.</td></tr>
+        <tr><td><code>grid-row</code></td><td><code>grid-row: 1 / 3</code></td><td>Hace que un elemento ocupe varias filas.</td></tr>
+        <tr><td><code>grid-template-areas</code></td><td><code>"cabecera cabecera" "menu contenido"</code></td><td>Permite nombrar y organizar zonas del grid.</td></tr>
+      </tbody>
+    </table>
+    <h3>Grid con áreas</h3>
+<pre><code>.pagina {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    grid-template-areas:
+        "cabecera cabecera"
+        "menu contenido"
+        "pie pie";
+    gap: 10px;
+}
+
+header { grid-area: cabecera; }
+nav { grid-area: menu; }
+main { grid-area: contenido; }
+footer { grid-area: pie; }</code></pre>
+    <div class="nota"><strong>Recuerda:</strong> en el simulacro se prohíbe usar <code>position: absolute</code> para forzar la colocación. La distribución debe hacerse con CSS Grid.</div>
+  </section>
+
+  <section id="repaso-actividades">
+    <h2>14. Lo que debes repasar de tus actividades y del simulacro</h2>
+    <h3>UD3 P1 – Casa Blanca</h3>
+    <ul>
+      <li>Cabecera con Flexbox: título y menú en horizontal.</li>
+      <li>Menú desplegable con <code>position: relative</code> en el elemento padre y <code>position: absolute</code> en el submenú.</li>
+      <li>Grid de contenido con tres columnas.</li>
+      <li>Tabla con <code>width: 100%</code> y <code>border-collapse: collapse</code>.</li>
+      <li>Galería con cuatro columnas en escritorio y dos en móvil.</li>
+      <li>En móvil: cabecera en columna, menú vertical, grid de una columna y galería de dos columnas.</li>
+    </ul>
+    <h3>UD3 P3 – Biblioteca VB</h3>
+    <ul>
+      <li>Dos hojas CSS enlazadas desde el HTML: escritorio desde 769px y móvil hasta 768px.</li>
+      <li>En escritorio: menú horizontal y galería de tres columnas.</li>
+      <li>En móvil: cabecera en columna y tabla ajustada al espacio disponible.</li>
+      <li>Para que la tabla no se ensanche por palabras largas: <code>table-layout: fixed</code> y <code>overflow-wrap: break-word</code>.</li>
+    </ul>
+    <h3>UD3 – Domino's Pizza</h3>
+    <ul>
+      <li>Escritorio: grid de tres columnas y cabecera horizontal.</li>
+      <li>Tablet: grid de dos columnas y cabecera en columna.</li>
+      <li>Móvil: grid de una columna, menú vertical y botones al 100% del ancho.</li>
+      <li>Imágenes de las tarjetas con <code>object-fit: cover</code>.</li>
+    </ul>
+    <h3>Simulacro LMS2</h3>
+    <ul>
+      <li>Ejercicio 1: adaptar una página con hero, tabla, galería y grids mediante media queries.</li>
+      <li>Ejercicio 2: reproducir una composición visual de portadas agrupadas por títulos usando Grid.</li>
+      <li>La rúbrica valora especialmente que el diseño se parezca a la referencia y que Grid esté bien utilizado.</li>
+    </ul>
+    <div class="nota"><strong>Detalle a comprobar:</strong> el texto del simulacro habla de un grid inicial 2×4 que pasa a 4×2, pero el HTML incluido en el ZIP contiene dos contenedores <code>.grid-row</code> con seis tarjetas cada uno. En el examen, sigue la estructura y las indicaciones del material que te entregue el profesor ese día.</div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Chuleta de HTML y CSS · Repaso para el examen</p>
+</footer>
+</body>
+</html>

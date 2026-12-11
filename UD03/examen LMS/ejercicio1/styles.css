@@ -1,0 +1,142 @@
+.container {  display: grid;
+  grid-template-columns: 0.7fr 1.2fr 0.6fr;
+  grid-template-rows: 1.6fr 1fr 0.9fr 0.8fr;
+  grid-auto-columns: 1fr;
+  grid-auto-rows: 1fr;
+  gap: 30px 10px;
+  grid-auto-flow: row;
+}
+
+.Foto1 { grid-area: 1 / 1 / 2 / 2; }
+
+.Foto2 { grid-area: 2 / 1 / 3 / 2; }
+
+.Texto1 { grid-area: 1 / 2 / 2 / 4; }
+
+.Texto2 { grid-area: 3 / 1 / 5 / 2; }
+
+.Foto3 { grid-area: 2 / 3 / 3 / 4; }
+
+.Foto4 { grid-area: 3 / 3 / 4 / 4; }
+
+.Foto5 { grid-area: 4 / 3 / 5 / 4; }
+
+.Texto3 { grid-area: 2 / 2 / 3 / 3; }
+
+.Texto4 { grid-area: 3 / 2 / 4 / 3; }
+
+.Texto5 { grid-area: 4 / 2 / 5 / 3; }
+
+.Texto2 { grid-area: 3 / 1 / 5 / 2; }
+
+
+
+h2{
+    font-size: x-large;
+    color: rgb(158, 29, 29);
+
+}
+body{
+    margin: 0;
+    
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+#Foto1{
+
+   width: 100%;
+    height: 100%;
+   
+
+}
+#Foto2{
+
+    width: 100%;
+    height: 100%;
+    
+}
+
+#Foto3{
+
+    width: 100%;
+    height: 100%;
+    
+}
+
+#Foto4{
+
+    width: 100%;
+    height: 100%;
+    
+}
+
+#Foto5{
+
+    width: 100%;
+    height: 100%;
+    
+}
+.Foto1{
+    border: 1px solid #ccc;
+    background-color: rgb(235, 235, 235);
+}
+
+.Foto2{
+    border: 1px solid #ccc;
+   background-color: rgb(235, 235, 235);
+}
+
+.Foto3{
+    border: 1px solid #ccc;
+    background-color: rgb(235, 235, 235);
+}
+
+.Foto4{
+    border: 1px solid #ccc;
+    background-color: rgb(235, 235, 235);
+}
+
+.Foto5{
+    border: 1px solid #ccc;
+    background-color: rgb(235, 235, 235);
+}
+
+.Texto1{
+    background-color: rgb(235, 235, 235);
+    border: 1px solid #ccc;
+}
+
+.Texto2{
+
+    background-color: rgb(235, 235, 235);
+    border: 1px solid #ccc;
+
+}
+
+.Texto3{
+
+   background-color: rgb(235, 235, 235);
+    border: 1px solid #ccc;
+
+}
+
+.Texto4{
+
+    background-color: rgb(235, 235, 235);
+    border: 1px solid #ccc;
+
+}
+
+.Texto5{
+
+    background-color: rgb(235, 235, 235);
+    border: 1px solid #ccc;
+
+}
+
+p{
+    color: rgb(0, 20, 63);
+    font-size: larger ;
+    font-weight: 900;
+}

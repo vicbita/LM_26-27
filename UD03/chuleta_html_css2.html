@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chuleta CSS - Examen Grid y Media Queries</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;line-height:1.6;color:#242424;background:#f2f2ef}
+header{padding:2rem 1rem;background:#36301c;color:white;text-align:center}
+header h1{margin:0 0 .4rem} header p{margin:0;color:#e7e2d5}
+nav{position:sticky;top:0;z-index:5;background:#e8e5dc;padding:.7rem;border-bottom:1px solid #ccc}
+nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1rem;list-style:none;margin:0;padding:0}
+nav a{color:#36301c;text-decoration:none;font-weight:bold}
+main{width:min(1100px,94%);margin:1.4rem auto}
+section{background:white;margin:1rem 0;padding:1.25rem;border:1px solid #deded8;border-radius:8px}
+h2{margin-top:0;color:#36301c;border-bottom:2px solid #e8e5dc;padding-bottom:.4rem}
+h3{color:#51482c;margin-bottom:.3rem}
+p{margin:.5rem 0}
+pre{background:#242424;color:#f5f5f5;padding:1rem;border-radius:6px;overflow-x:auto;line-height:1.45}
+code{font-family:Consolas,monospace}
+p code,li code,td code{background:#efeee9;color:#713d25;padding:.08rem .25rem;border-radius:3px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin:.7rem 0}
+th,td{padding:.6rem;border:1px solid #d5d5d0;text-align:left;vertical-align:top}
+th{background:#e8e5dc;color:#36301c}
+tbody tr:nth-child(even){background:#f7f7f5}
+.nota{padding:.75rem .9rem;background:#f5f2e9;border-left:4px solid #8a7950;border-radius:4px;margin:.8rem 0}
+.error{padding:.75rem .9rem;background:#fff0ed;border-left:4px solid #b94a36;border-radius:4px;margin:.8rem 0}
+.paso{padding:.75rem .9rem;background:#eef4f7;border-left:4px solid #52788b;border-radius:4px;margin:.8rem 0}
+small{color:#555}
+footer{text-align:center;background:#36301c;color:white;padding:1rem}
+@media(max-width:700px){main{width:96%}section{padding:.9rem}table{font-size:.88rem}th,td{padding:.4rem}}
+@media print{body{background:white;font-size:10pt}nav{display:none}main{width:100%;margin:0}section{break-inside:avoid}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header>
+<h1>Chuleta CSS para el examen</h1>
+<p>Preparada para los dos ejercicios: CSS Grid y diseño responsive con Media Queries</p>
+</header>
+<nav><ul>
+<li><a href="#box">Box Model</a></li><li><a href="#flex">Flexbox</a></li><li><a href="#grid">Grid básico</a></li>
+<li><a href="#responsive">Responsive y Media Queries</a></li><li><a href="#imagenes">Imágenes</a></li>
+<li><a href="#tablas">Tablas</a></li><li><a href="#visual">Fondos y bordes</a></li>
+<li><a href="#plantillas">Plantillas de examen</a></li><li><a href="#maqueta">Grid: recrear maqueta</a></li>
+</ul></nav>
+<main>
+
+<section id="box">
+<h2>1. Box Model (modelo de caja)</h2>
+<p>Todos los elementos HTML se comportan como cajas. El espacio total se compone de contenido, padding, borde y margen.</p>
+<ul>
+<li><strong>content:</strong> el contenido (texto, imagen, etc.).</li>
+<li><strong>padding:</strong> espacio interior entre el contenido y el borde.</li>
+<li><strong>border:</strong> línea que rodea la caja.</li>
+<li><strong>margin:</strong> espacio exterior que separa una caja de otras.</li>
+</ul>
+<pre><code>/* Recomendable al principio de casi cualquier CSS */
+* {
+    box-sizing: border-box;
+}
+
+.caja {
+    width: 300px;
+    padding: 20px;
+    border: 2px solid black;
+    margin: 15px;
+}</code></pre>
+<div class="nota"><strong>Qué hace border-box:</strong> el ancho indicado incluye el padding y el borde. Así es más fácil controlar el tamaño real de los elementos.</div>
+<h3>Formas rápidas de escribir padding y margin</h3>
+<pre><code>margin: 20px;                 /* los cuatro lados */
+margin: 10px 20px;            /* arriba/abajo | izquierda/derecha */
+margin: 10px 15px 20px 25px;  /* arriba | derecha | abajo | izquierda */
+
+padding: 15px;
+padding: 10px 20px;
+
+/* Centrar horizontalmente una caja con ancho */
+.caja {
+    width: 80%;
+    margin: 0 auto;
+}</code></pre>
+</section>
+
+<section id="flex">
+<h2>2. Flexbox</h2>
+<p>Flexbox organiza elementos en una fila o columna. Se aplica al <strong>contenedor padre</strong>, y afecta a sus hijos directos.</p>
+<pre><code>.contenedor {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}</code></pre>
+<table><thead><tr><th>Propiedad</th><th>Para qué sirve</th><th>Valores habituales</th></tr></thead><tbody>
+<tr><td><code>display: flex</code></td><td>Activa Flexbox.</td><td><code>flex</code></td></tr>
+<tr><td><code>flex-direction</code></td><td>Dirección de los elementos.</td><td><code>row</code>, <code>column</code></td></tr>
+<tr><td><code>justify-content</code></td><td>Alinea en el eje principal.</td><td><code>center</code>, <code>space-between</code>, <code>space-around</code>, <code>flex-start</code>, <code>flex-end</code></td></tr>
+<tr><td><code>align-items</code></td><td>Alinea en el eje secundario.</td><td><code>center</code>, <code>stretch</code>, <code>flex-start</code>, <code>flex-end</code></td></tr>
+<tr><td><code>gap</code></td><td>Separación entre hijos.</td><td><code>10px</code>, <code>1rem</code></td></tr>
+<tr><td><code>flex-wrap</code></td><td>Permite que los hijos bajen a otra línea.</td><td><code>wrap</code>, <code>nowrap</code></td></tr>
+</tbody></table>
+<h3>Ejemplo: cabecera con logo a la izquierda y menú a la derecha</h3>
+<pre><code>&lt;header class="cabecera"&gt;
+    &lt;h1&gt;Mi web&lt;/h1&gt;
+    &lt;nav class="menu"&gt;
+        &lt;a href="#"&gt;Inicio&lt;/a&gt;
+        &lt;a href="#"&gt;Libros&lt;/a&gt;
+        &lt;a href="#"&gt;Contacto&lt;/a&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+<pre><code>.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu {
+    display: flex;
+    gap: 20px;
+}</code></pre>
+<div class="nota">En móvil, una adaptación típica es cambiar la cabecera o el menú a <code>flex-direction: column;</code>.</div>
+</section>
+
+<section id="grid">
+<h2>3. CSS Grid: conceptos básicos</h2>
+<p>Grid permite dividir un contenedor en filas y columnas. Para el examen, la idea es reconocer el contenedor, decidir cuántas columnas y filas tiene y colocar los elementos. La maqueta se puede construir visualmente con <strong>Layoutit Grid Generator</strong>.</p>
+<pre><code>.contenedor {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 20px;
+}</code></pre>
+<table><thead><tr><th>Propiedad</th><th>Significado</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td><code>display: grid</code></td><td>Activa Grid en el padre.</td><td><code>display: grid;</code></td></tr>
+<tr><td><code>grid-template-columns</code></td><td>Define las columnas.</td><td><code>repeat(3, 1fr)</code></td></tr>
+<tr><td><code>grid-template-rows</code></td><td>Define las filas.</td><td><code>100px auto</code></td></tr>
+<tr><td><code>gap</code></td><td>Separación entre filas y columnas.</td><td><code>gap: 15px;</code></td></tr>
+<tr><td><code>grid-column</code></td><td>En qué columnas empieza y termina un elemento.</td><td><code>grid-column: 1 / 3;</code></td></tr>
+<tr><td><code>grid-row</code></td><td>En qué filas empieza y termina un elemento.</td><td><code>grid-row: 1 / 3;</code></td></tr>
+</tbody></table>
+<h3>Fracciones y repeat</h3>
+<pre><code>grid-template-columns: 1fr 1fr 1fr; /* tres columnas iguales */
+grid-template-columns: repeat(3, 1fr); /* lo mismo, más corto */
+grid-template-columns: 2fr 1fr; /* primera columna doble de ancha */
+grid-template-columns: 200px 1fr; /* primera fija, segunda ocupa el resto */</code></pre>
+<div class="nota"><strong>Recuerda:</strong> <code>1fr</code> representa una fracción del espacio disponible. <code>repeat(4, 1fr)</code> crea cuatro columnas iguales.</div>
+</section>
+
+<section id="responsive">
+<h2>4. Diseño responsive y Media Queries</h2>
+<p>El diseño responsive adapta la web al tamaño de la pantalla para que se vea correctamente en ordenador, tablet y móvil. Una Media Query permite aplicar CSS solo cuando se cumple una condición, normalmente el ancho de pantalla.</p>
+<h3>Desktop First: cómo vamos a trabajar</h3>
+<ol>
+<li>Escribimos primero el CSS normal, que será el diseño de <strong>ordenador</strong>.</li>
+<li>Añadimos una Media Query para <strong>tablet</strong>, modificando lo que necesite cambiar.</li>
+<li>Añadimos otra Media Query para <strong>móvil</strong>, con los ajustes necesarios.</li>
+</ol>
+<div class="nota"><strong>Importante:</strong> en Desktop First no hace falta meter todo el CSS dentro de Media Queries. El diseño de ordenador se escribe fuera; las reglas de tablet y móvil van después y sobrescriben las anteriores cuando se cumple el ancho.</div>
+<h3>Estructura que debes memorizar</h3>
+<pre><code>/* =========================
+   ORDENADOR: CSS NORMAL
+   ========================= */
+
+body {
+    margin: 0;
+}
+
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* =========================
+   TABLET
+   ========================= */
+@media (max-width: 1024px) {
+    .contenedor {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =========================
+   MÓVIL
+   ========================= */
+@media (max-width: 768px) {
+    .contenedor {
+        grid-template-columns: 1fr;
+    }
+}</code></pre>
+<h3>Qué significan max-width y min-width</h3>
+<table><thead><tr><th>Condición</th><th>Se aplica cuando...</th></tr></thead><tbody>
+<tr><td><code>@media (max-width: 768px)</code></td><td>La pantalla mide 768px o menos.</td></tr>
+<tr><td><code>@media (min-width: 769px)</code></td><td>La pantalla mide 769px o más.</td></tr>
+<tr><td><code>@media (min-width: 768px) and (max-width: 1199px)</code></td><td>La pantalla está entre 768px y 1199px.</td></tr>
+</tbody></table>
+<p>En nuestro esquema Desktop First usaremos normalmente <code>max-width</code>: empezamos con ordenador y vamos reduciendo el ancho máximo para tablet y móvil.</p>
+<h3>Ejemplo completo: tres columnas en ordenador, dos en tablet y una en móvil</h3>
+<pre><code>/* ORDENADOR */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MÓVIL */
+@media (max-width: 768px) {
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+}</code></pre>
+<h3>Ejemplo: menú horizontal en ordenador y vertical en móvil</h3>
+<pre><code>/* ORDENADOR */
+.menu {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 25px;
+}
+
+/* TABLET: si hace falta, reducimos el espacio */
+@media (max-width: 1024px) {
+    .menu {
+        gap: 12px;
+    }
+}
+
+/* MÓVIL */
+@media (max-width: 768px) {
+    .menu {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+}</code></pre>
+<h3>Ejemplo: cabecera que se apila en móvil</h3>
+<pre><code>/* ORDENADOR */
+.contenedor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+    .contenedor-header {
+        gap: 15px;
+    }
+}
+
+/* MÓVIL */
+@media (max-width: 768px) {
+    .contenedor-header {
+        flex-direction: column;
+        text-align: center;
+    }
+}</code></pre>
+<h3>Ejemplo: botones que ocupan todo el ancho en móvil</h3>
+<pre><code>/* ORDENADOR */
+.boton {
+    width: auto;
+    padding: 12px 20px;
+}
+
+/* MÓVIL */
+@media (max-width: 768px) {
+    .boton {
+        display: block;
+        width: 100%;
+    }
+}</code></pre>
+<h3>Ejemplo de adaptación de tamaños y espacios</h3>
+<pre><code>/* ORDENADOR */
+main {
+    width: 90%;
+    margin: 30px auto;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+    main {
+        width: 95%;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+}
+
+/* MÓVIL */
+@media (max-width: 768px) {
+    main {
+        width: 96%;
+        margin: 15px auto;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+}</code></pre>
+<div class="error"><strong>Error típico:</strong> escribir la Media Query de móvil antes que la de tablet cuando ambas usan <code>max-width</code>. Si las dos coinciden, las reglas posteriores pueden sobrescribir las anteriores. Escribe primero tablet y después móvil.</div>
+<h3>Cómo decidir los cambios en cada pantalla</h3>
+<table><thead><tr><th>Elemento</th><th>Ordenador</th><th>Tablet</th><th>Móvil</th></tr></thead><tbody>
+<tr><td>Galería/Grid</td><td>3 o 4 columnas</td><td>2 columnas</td><td>1 columna (o 2 si cabe)</td></tr>
+<tr><td>Menú</td><td>Horizontal</td><td>Puede reducir espacios</td><td>Vertical</td></tr>
+<tr><td>Cabecera</td><td>Elementos en fila</td><td>Puede ajustarse</td><td>Elementos apilados</td></tr>
+<tr><td>Imágenes</td><td>Tamaño controlado</td><td>Se adaptan al contenedor</td><td>Ancho disponible</td></tr>
+<tr><td>Botones</td><td>Tamaño normal</td><td>Según diseño</td><td>A menudo ancho 100%</td></tr>
+<tr><td>Tabla</td><td>Ancho completo</td><td>Reducir espacios si hace falta</td><td>Evitar desbordamiento horizontal</td></tr>
+</tbody></table>
+<div class="paso"><strong>En el examen, sigue este orden:</strong> primero mira qué cambia en la maqueta al pasar a tablet; después qué cambia al pasar a móvil. No cambies propiedades porque sí: modifica solo las que hagan falta para reproducir el diseño.</div>
+</section>
+
+<section id="imagenes">
+<h2>5. Imágenes (muy importante)</h2>
+<p>Hay que controlar el ancho, el alto y cómo se recorta la imagen. La propiedad clave para mantener cajas del mismo tamaño es <code>object-fit</code>.</p>
+<h3>Imagen adaptable al ancho del contenedor</h3>
+<pre><code>img {
+    max-width: 100%;
+    height: auto;
+}</code></pre>
+<p>La imagen no será más ancha que su contenedor y mantendrá su proporción original.</p>
+<h3>Todas las imágenes del mismo tamaño</h3>
+<pre><code>.galeria img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}</code></pre>
+<ul>
+<li><code>width: 100%</code>: ocupa el ancho disponible de su caja.</li>
+<li><code>height: 200px</code>: todas las imágenes tienen la misma altura.</li>
+<li><code>object-fit: cover</code>: rellena la caja y recorta la parte sobrante sin deformar la imagen.</li>
+</ul>
+<h3>Cover frente a contain</h3>
+<table><thead><tr><th>Valor</th><th>Qué hace</th><th>Resultado</th></tr></thead><tbody>
+<tr><td><code>object-fit: cover</code></td><td>Rellena toda la caja manteniendo proporciones.</td><td>Puede recortar parte de la imagen.</td></tr>
+<tr><td><code>object-fit: contain</code></td><td>Muestra la imagen completa dentro de la caja.</td><td>Puede dejar espacios vacíos.</td></tr>
+<tr><td><code>object-fit: fill</code></td><td>Estira la imagen para llenar la caja.</td><td>Puede deformarla.</td></tr>
+</tbody></table>
+<h3>Ejemplo para una imagen principal y una galería</h3>
+<pre><code>/* Imagen principal */
+.heroe img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+}
+
+/* Imágenes de la galería */
+.contenedor-galeria img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* En móvil */
+@media (max-width: 768px) {
+    .heroe img,
+    .contenedor-galeria img {
+        width: 100%;
+        height: auto;
+    }
+
+    .contenedor-galeria img {
+        height: 180px;
+        object-fit: cover;
+    }
+}</code></pre>
+<div class="nota"><strong>Consejo:</strong> si quieres que todas las imágenes de una galería tengan exactamente el mismo tamaño visual, usa el mismo <code>width</code>, <code>height</code> y <code>object-fit</code> en todas.</div>
+<div class="error"><strong>Evita:</strong> poner solo <code>width: 100%</code> y un alto fijo sin <code>object-fit</code>, porque la imagen puede deformarse.</div>
+</section>
+
+<section id="tablas">
+<h2>6. Tablas responsivas</h2>
+<p>Una tabla puede ser demasiado ancha en móvil. Hay que evitar que provoque scroll horizontal en toda la página o que las columnas se vuelvan ilegibles.</p>
+<h3>Estilo base para escritorio</h3>
+<pre><code>table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+
+th {
+    background-color: #e8e5dc;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f5f5f5;
+}</code></pre>
+<h3>Opción sencilla: permitir scroll solo en la zona de la tabla</h3>
+<p>Envuelve la tabla en un contenedor:</p>
+<pre><code>&lt;div class="tabla-responsive"&gt;
+    &lt;table&gt;
+        ...
+    &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+<pre><code>.tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-responsive table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+}</code></pre>
+<p>En una pantalla estrecha, el usuario puede desplazarse horizontalmente dentro del contenedor de la tabla, sin mover toda la página.</p>
+<h3>Adaptación móvil si la tabla debe ajustarse al ancho</h3>
+<pre><code>@media (max-width: 768px) {
+    .tabla-responsive {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    th, td {
+        padding: 6px;
+        overflow-wrap: break-word;
+        font-size: 0.85rem;
+    }
+}</code></pre>
+<ul>
+<li><code>table-layout: fixed</code>: reparte las columnas según el ancho disponible.</li>
+<li><code>overflow-wrap: break-word</code>: permite partir palabras o textos largos para que no ensanchen la tabla.</li>
+<li><code>overflow-x: auto</code>: muestra desplazamiento horizontal si realmente hace falta.</li>
+</ul>
+<div class="nota"><strong>¿Cuál elijo?</strong> Si hay muchas columnas o datos largos, suele ser más legible mantener un ancho mínimo y permitir scroll dentro del contenedor. Si la tabla es sencilla y debe caber en móvil, prueba <code>table-layout: fixed</code> y <code>overflow-wrap</code>.</div>
+<div class="error"><strong>Ojo:</strong> no pongas <code>display: block</code> a todas las celdas como primera solución si necesitas conservar la tabla en formato de filas y columnas.</div>
+</section>
+
+<section id="visual">
+<h2>7. Fondos, bordes y propiedades visuales</h2>
+<p>Estas propiedades sirven para dar acabado a cajas, secciones, tarjetas, botones y páginas.</p>
+<table><thead><tr><th>Propiedad</th><th>Ejemplo</th><th>Función</th></tr></thead><tbody>
+<tr><td><code>background-color</code></td><td><code>background-color: #eee;</code></td><td>Color de fondo.</td></tr>
+<tr><td><code>background-image</code></td><td><code>background-image: url("fondo.jpg");</code></td><td>Imagen de fondo.</td></tr>
+<tr><td><code>background-size</code></td><td><code>background-size: cover;</code></td><td>Escala la imagen de fondo para cubrir el contenedor.</td></tr>
+<tr><td><code>background-position</code></td><td><code>background-position: center;</code></td><td>Posición del fondo.</td></tr>
+<tr><td><code>border</code></td><td><code>border: 1px solid #ccc;</code></td><td>Grosor, tipo y color del borde.</td></tr>
+<tr><td><code>border-radius</code></td><td><code>border-radius: 10px;</code></td><td>Redondea esquinas.</td></tr>
+<tr><td><code>box-shadow</code></td><td><code>box-shadow: 0 2px 8px #bbb;</code></td><td>Añade sombra.</td></tr>
+<tr><td><code>color</code></td><td><code>color: #222;</code></td><td>Color del texto.</td></tr>
+<tr><td><code>text-align</code></td><td><code>text-align: center;</code></td><td>Alineación del texto.</td></tr>
+<tr><td><code>font-size</code></td><td><code>font-size: 1.2rem;</code></td><td>Tamaño del texto.</td></tr>
+</tbody></table>
+<h3>Ejemplo: tarjeta</h3>
+<pre><code>.tarjeta {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px #ccc;
+}</code></pre>
+<h3>Ejemplo: imagen como fondo</h3>
+<pre><code>.heroe {
+    background-image: url("../img/fondo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}</code></pre>
+</section>
+
+<section id="plantillas">
+<h2>8. Plantillas rápidas para el examen</h2>
+<h3>A. Estructura CSS inicial</h3>
+<pre><code>/* REGLAS GENERALES */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* ORDENADOR */
+.contenedor {
+    width: 90%;
+    margin: 0 auto;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+    /* Cambios para tablet */
+}
+
+/* MÓVIL */
+@media (max-width: 768px) {
+    /* Cambios para móvil */
+}</code></pre>
+<h3>B. Galería responsive: 4 / 2 / 1 columnas</h3>
+<pre><code>/* ORDENADOR */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MÓVIL */
+@media (max-width: 768px) {
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+}</code></pre>
+<h3>C. Menú horizontal / vertical</h3>
+<pre><code>/* ORDENADOR */
+.menu {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+    .menu {
+        gap: 12px;
+    }
+}
+
+/* MÓVIL */
+@media (max-width: 768px) {
+    .menu {
+        flex-direction: column;
+        align-items: center;
+    }
+}</code></pre>
+<h3>D. Imágenes con el mismo tamaño</h3>
+<pre><code>.galeria img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}</code></pre>
+<h3>E. Tabla adaptable</h3>
+<pre><code>.tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-responsive table {
+    width: 100%;
+    min-width: 600px;
+}</code></pre>
+<h3>F. Cabecera que cambia en móvil</h3>
+<pre><code>/* ORDENADOR */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* MÓVIL */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+}</code></pre>
+</section>
+
+<section id="maqueta">
+<h2>9. CSS Grid: plantilla para recrear una maqueta</h2>
+<p>En este ejercicio te dan una imagen o maqueta y tienes que reproducir su distribución con Grid. Puedes usar Layoutit Grid Generator para crear visualmente las áreas y después copiar el CSS generado.</p>
+<h3>Pasos para resolverlo</h3>
+<ol>
+<li><strong>Identifica las zonas:</strong> cabecera, menú, contenido principal, lateral, tarjetas, galería y pie.</li>
+<li><strong>Cuenta filas y columnas:</strong> observa cuántas divisiones tiene la maqueta.</li>
+<li><strong>Crea el contenedor:</strong> aplica <code>display: grid;</code> al elemento padre que agrupa las zonas.</li>
+<li><strong>Define columnas y filas:</strong> usa <code>grid-template-columns</code> y <code>grid-template-rows</code>.</li>
+<li><strong>Coloca los elementos:</strong> con las áreas generadas por Layoutit o con <code>grid-column</code> y <code>grid-row</code>.</li>
+<li><strong>Ajusta los huecos y tamaños:</strong> usa <code>gap</code>, anchos, altos y después revisa el resultado en el navegador.</li>
+</ol>
+<h3>Plantilla con grid-template-areas</h3>
+<p>Ejemplo de distribución: cabecera arriba, menú a la izquierda, contenido principal en el centro y pie abajo.</p>
+<pre><code>&lt;div class="pagina"&gt;
+    &lt;header class="cabecera"&gt;Cabecera&lt;/header&gt;
+    &lt;nav class="menu"&gt;Menú&lt;/nav&gt;
+    &lt;main class="contenido"&gt;Contenido principal&lt;/main&gt;
+    &lt;aside class="lateral"&gt;Lateral&lt;/aside&gt;
+    &lt;footer class="pie"&gt;Pie de página&lt;/footer&gt;
+&lt;/div&gt;</code></pre>
+<pre><code>.pagina {
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "cabecera cabecera cabecera"
+        "menu contenido lateral"
+        "pie pie pie";
+    gap: 10px;
+}
+
+.cabecera { grid-area: cabecera; }
+.menu     { grid-area: menu; }
+.contenido{ grid-area: contenido; }
+.lateral  { grid-area: lateral; }
+.pie      { grid-area: pie; }</code></pre>
+<h3>Plantilla con líneas de Grid</h3>
+<pre><code>.contenedor {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 100px 200px auto;
+    gap: 15px;
+}
+
+.cabecera {
+    grid-column: 1 / 5; /* desde la línea 1 hasta la 5 */
+}
+
+.principal {
+    grid-column: 1 / 4;
+    grid-row: 2 / 3;
+}
+
+.lateral {
+    grid-column: 4 / 5;
+    grid-row: 2 / 4;
+}
+
+.pie {
+    grid-column: 1 / 4;
+}</code></pre>
+<div class="nota"><strong>Cómo leerlo:</strong> las líneas numeran los límites de las columnas y filas. En <code>grid-column: 1 / 4</code>, el elemento empieza en la línea 1 y termina en la línea 4; por tanto ocupa tres columnas.</div>
+<h3>Plantilla de tarjetas: maqueta típica</h3>
+<pre><code>.contenedor-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tarjeta {
+    padding: 15px;
+    border: 1px solid #ccc;
+}
+
+/* Si una tarjeta debe ocupar dos columnas */
+.tarjeta-destacada {
+    grid-column: span 2;
+}</code></pre>
+<h3>Qué hacer si la maqueta cambia de tamaño</h3>
+<pre><code>/* Ordenador: tres columnas */
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+/* Tablet: dos columnas */
+@media (max-width: 1024px) {
+    .contenedor {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Móvil: una columna */
+@media (max-width: 768px) {
+    .contenedor {
+        grid-template-columns: 1fr;
+    }
+}</code></pre>
+<div class="paso"><strong>Consejo para Layoutit:</strong> primero construye la estructura grande (filas, columnas y zonas que ocupan varias celdas). Después añade los elementos pequeños y ajusta el espacio. No empieces intentando afinar colores o márgenes antes de tener bien colocada la estructura.</div>
+</section>
+
+</main>
+<footer>Chuleta de CSS · Examen de Grid y Media Queries</footer>
+</body>
+</html>

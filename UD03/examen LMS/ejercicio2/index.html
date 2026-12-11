@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Media Queries</title>
+    <link rel="stylesheet" href="styles.css">
+     <link rel="stylesheet" href="styles-tablets.css" media="(min-width: 768px) and (max-width: 1199px)">
+     <link rel="stylesheet" href="styles-phone.css" media="(max-width: 767px)">
+
+
+</head>
+<body>
+    <header>
+    <div class="contenedor-header">
+            <h1>CC Decroly Santander</h1>
+            <nav>
+                <ul class="menu">
+                    <!-- Cada elemento enlaza a una sección -->
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#grados-academicos">Grados Académicos</a></li>
+                    <li><a href="#noticias">Noticias</a></li>
+                    <li><a href="#alumnado">Alumnado</a></li>
+                    <li><a href="#portal-de-empleo">Portal de Empleo</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section>
+        <h1 class="titulonoticias">Noticias Destacadas</h1>
+        <div class="container">
+            <div class="Noticia1">
+                <h2>Educación Premia a los mejores expedientes de FP Superior de Cantabria con 500 euros</h2>
+                <img src="assets/imagen1.jpeg">
+                <p>Educación reconoce el esfuerzo y la excelencia académica del alumnado de Formación Profesional de Cantabria. Entre los estudiantes premiados se encuentra una alumna de Decroly de la familia profesional de Administración y Gestión.</p>
+            </div>
+            <div class="Noticia2">
+                <h2>Visita a la Feria de Empleo de los alumnos de Grado Básico, Grado Medio y Grado SUperior</h2>
+                <img src="assets/imagen2.jpeg">
+                <p>El alumnado de Grado Básico, Grado Medio y Grado Superior visita la Feria de Empleo 2026 para conocer nuevas oportunidades laborales y acercarse al mundo empresarial.</p>
+            </div>
+            <div class="Noticia3">
+                <h2>Participación de los alumnos de Grado Medio en el "Taller de Emprendimiento"</h2>
+                <img src="assets/imagen3.jpeg">
+                <p>Los estudiantes de Grado Medio participan en un taller de emprendimiento orientado al desarrollo de habilidades empresariales, la iniciativa personal y la generación de nuevas ideas de negocio.</p>
+            </div>
+            <div class="Noticia4">
+                <h2>Presentaciones Curso 26-27</h2>
+                <img src="assets/imagen4.jpeg">
+                <p>Decroly publica los horarios de presentación del nuevo curso académico 2026-2027. Consulta las fechas, horas y aulas asignadas a cada grupo de Formación Profesional.</p>
+            </div>
+            <div class="Noticia5">
+                <h2>Graduación Curso 25-26</h2>
+                <img src="assets/imagen5.jpeg">
+                <p>El alumnado de Decroly celebra la finalización de una importante etapa formativa en una ceremonia de graduación junto a sus compañeros y profesores.</p>
+            </div>
+            <div class="Noticia6">
+                <h2>Taller de Primeros Auxilios</h2>
+                <img src="assets/imagen6.jpeg">
+                <p>Los estudiantes participan en un taller práctico de primeros auxilios, donde aprenden técnicas básicas de actuación ante emergencias y maniobras de reanimación cardiopulmonar (RCP).</p>
+            </div>
+        </div>
+
+    </section>
+    <section class="seccion-aulas">
+        <h2>Aulas de referencia</h2>
+        <p>Consulta el aula asignada a cada grupo de Formación Profesional.</p>
+        <table class="tabla-aulas">
+            <thead>
+                <tr>
+                    <th colspan="4">Sede Perines</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="grupos">
+                    <th>IC</th>
+                    <th>SAD</th>
+                    <th>GAD</th>
+                    <th>SMR</th>
+                </tr>
+                <tr>
+                    <td>Aula 11</td>
+                    <td>Aula 4</td>
+                    <td>Aula 8</td>
+                    <td>Aula 10</td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="tabla-aulas">
+            <thead>
+                <tr>
+                    <th colspan="6">Sede Altamira</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="grupos">
+                    <th>ADIR</th>
+                    <th>AyF</th>
+                    <th>TyL</th>
+                    <th>DAW</th>
+                    <th>ASIR</th>
+                    <th>MyP</th>
+                </tr>
+                <tr>
+                    <td>Aula 1</td>
+                    <td>Aula 2</td>
+                    <td>Aula 3</td>
+                    <td>Aula 4</td>
+                    <td>Aula 5</td>
+                    <td>Aula 6</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <div class="contenedor-footer">
+            <h3>CC Decroly Santander</h3>
+
+            <p>Formación Profesional | Aprendiendo para el futuro</p>
+
+            <div class="enlaces-footer">
+                <a href="#inicio">Inicio</a>
+                <a href="#noticias">Noticias</a>
+                <a href="#alumnado">Alumnado</a>
+            </div>
+
+            <p class="copyright">
+                &copy; 2026 CC Decroly Santander. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+</body>
